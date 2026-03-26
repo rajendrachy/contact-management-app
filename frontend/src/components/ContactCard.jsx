@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 
+// Set API URL - uses deployed backend or localhost for development
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 const ContactCard = ({ contact, onUpdate, onDelete }) => {
     const [isEditing, setIsEditing] = useState(false);
     const [formData, setFormData] = useState({
@@ -24,7 +27,7 @@ const ContactCard = ({ contact, onUpdate, onDelete }) => {
     const handleUpdate = async (e) => {
         e.preventDefault();
         try {
-            const response = await axios.put(`http://localhost:5000/api/contacts/${contact._id}`, formData);
+            const response = await axios.put(`${API_URL}/api/contacts/${contact._id}`, formData);
             onUpdate(response.data);
             setIsEditing(false);
         } catch (error) {
@@ -36,7 +39,7 @@ const ContactCard = ({ contact, onUpdate, onDelete }) => {
     const handleDelete = async () => {
         if (window.confirm(`Are you sure you want to delete ${contact.name}?`)) {
             try {
-                await axios.delete(`http://localhost:5000/api/contacts/${contact._id}`);
+                await axios.delete(`${API_URL}/api/contacts/${contact._id}`);
                 onDelete(contact._id);
             } catch (error) {
                 console.error('Error deleting contact:', error);

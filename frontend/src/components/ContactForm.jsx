@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 
+// Set API URL - uses deployed backend or localhost for development
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 const ContactForm = ({ onContactAdded }) => {
     const [formData, setFormData] = useState({
         name: '',
@@ -24,7 +27,7 @@ const ContactForm = ({ onContactAdded }) => {
         setSuccess('');
 
         try {
-            const response = await axios.post('http://localhost:5000/api/contacts', formData);
+            const response = await axios.post(`${API_URL}/api/contacts`, formData);
             setSuccess('✅ Contact added successfully!');
             setFormData({ name: '', email: '', phone: '', address: '' });
             

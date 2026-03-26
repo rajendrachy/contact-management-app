@@ -4,6 +4,9 @@ import ContactForm from './components/ContactForm';
 import ContactList from './components/ContactList';
 import './App.css';
 
+// Set API URL - uses deployed backend or localhost for development
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 function App() {
     const [contacts, setContacts] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -15,7 +18,7 @@ function App() {
 
     const fetchContacts = async () => {
         try {
-            const response = await axios.get('http://localhost:5000/api/contacts');
+            const response = await axios.get(`${API_URL}/api/contacts`);
             setContacts(response.data);
             setLoading(false);
         } catch (error) {
